@@ -1,7 +1,7 @@
 name: Pull Request Labeler
 
 on:
-  pull_request_target:
+  pull_request:
 
 permissions: {}
 
@@ -12,6 +12,10 @@ concurrency:
 jobs:
   label-pr:
     name: Label pull request
+    # Run only when the PR head branch lives in this repository (same-repo and
+    # Dependabot PRs). External forks have a different head.repo.full_name and
+    # skip cleanly instead of failing on GitHub's read-only fork token.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
