@@ -2,7 +2,7 @@ module github.com/janisto/huma-playground/functions
 
 go 1.27.3
 
-require github.com/GoogleCloudPlatform/functions-framework-go v1.9.2
+require github.com/GoogleCloudPlatform/functions-framework-go v1.9.3
 
 require (
 	cloud.google.com/go/functions v1.26.0 // indirect
