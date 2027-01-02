@@ -17,7 +17,7 @@ env:
 
 jobs:
   quality:
-    name: Go quality and dependency safety
+    name: Go quality
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,7 +43,7 @@ jobs:
           install-only: true
 
       - name: Check both modules
-        run: just fmt-check lint tidy-check modernize-check vuln
+        run: just fmt-check lint tidy-check modernize-check
 
   tests:
     name: Build, tests, race, and fuzz

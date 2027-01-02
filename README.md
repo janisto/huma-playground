@@ -170,7 +170,7 @@ All repository workflows go through Just so `.env` and `GOTOOLCHAIN` are applied
 | Command | Purpose |
 |---|---|
 | `just qa` | Apply safe fixes, then run the complete local gate |
-| `just check` | Run workflow scans, formatting/lint, module checks, builds, coverage, Functions tests, and audits |
+| `just check` | Run workflow scans, formatting/lint, module checks, builds, coverage, and Functions tests |
 | `just build` | Build both Go modules |
 | `just test` | Test both Go modules |
 | `just test-race` | Run both modules with the race detector |
@@ -179,7 +179,7 @@ All repository workflows go through Just so `.env` and `GOTOOLCHAIN` are applied
 | `just fmt` | Format both modules |
 | `just fmt-check` | Reject formatting drift |
 | `just tidy-check` | Reject module-file drift |
-| `just vuln` | Run `govulncheck` against both modules |
+| `just vuln` | Manually run `govulncheck` against both modules |
 | `just workflow-check` | Validate Actions with actionlint and enforcing offline pedantic zizmor |
 | `just coverage` | Generate root application coverage reports |
 | `just functions-run` | Run the local Functions Framework target |
@@ -299,7 +299,7 @@ Required `lint` provides independent formatting and lint feedback for both Go mo
 
 Coverage reports remain downloadable after test failures when a profile was produced. Workflow scans are read-only and enforcing; there is no duplicate SARIF upload or privileged coverage-comment job.
 
-Dependabot keeps scheduled module, container, and Actions version updates. Verified minor/patch updates can auto-merge after required checks. Security alerts and automated security updates are disabled; native `govulncheck` remains part of local and CI validation.
+Dependabot keeps scheduled module, container, and Actions version updates. Verified minor/patch updates can auto-merge after required checks. Security alerts and automated security updates are disabled. Run `just vuln` separately for dependency and Go toolchain advisories.
 
 ## Security notes
 

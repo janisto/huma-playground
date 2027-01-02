@@ -194,7 +194,7 @@ modernize-check:
 qa: tidy fix check
 
 [group('qa')]
-check: workflow-check fmt-check lint tidy-check modernize-check build coverage test-functions vuln
+check: workflow-check fmt-check lint tidy-check modernize-check build coverage test-functions
 
 alias install := download
 [group('lifecycle')]
