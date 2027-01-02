@@ -138,7 +138,8 @@ human users and contributors. Do not duplicate agent instructions into it.
   official dependency/tool migrations and explain concrete upstream constraints.
 - Prefer Just recipes, which load `.env` and its Go toolchain selection.
 - Keep required `lint` and `ci` checks. Pure formatting/lint runs independently
-  for early feedback. Keep module consistency, audits, tests, builds, and workflow scans in CI.
+  for early feedback. Keep module consistency, tests, builds, and workflow
+  scans in CI.
 - Critical: before changing Actions, inspect GitHub Settings > Rules > Rulesets
   in Chrome. Preserve required check names and GitHub App sources or update
   them in Chrome with the change. Keep existing required checks reporting
@@ -152,7 +153,10 @@ human users and contributors. Do not duplicate agent instructions into it.
   required checks. Do not add duplicate package filters, enablement triggers,
   state queries, or revocation machinery. Handle old PR cleanup once.
 - Keep Dependabot security alerts and automated security updates disabled.
-  Preserve quarterly Dependabot version updates, native audits, and secret
-  protection. Do not add GitHub Actions schedules or increase update frequency
+  Preserve quarterly Dependabot version updates and secret protection. Run
+  `just vuln` explicitly to scan both Go modules. Keep dependency advisory scans
+  out of GitHub Actions, including recipes invoked by workflows. Findings in an
+  unrelated module or Go toolchain can block Dependabot minor and patch fixes.
+  Do not add GitHub Actions schedules or increase update frequency
   without explicit user permission. Do not add replacement alert bots or
   repeatedly triage unchanged blockers.
